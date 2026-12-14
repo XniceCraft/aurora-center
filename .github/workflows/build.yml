@@ -50,6 +50,8 @@ jobs:
           cp target/release/aurora-center dist/
           cp packaging/aurora-center-helper.service dist/
           cp packaging/org.aurora.center.policy dist/
+          cp packaging/org.aurora.center.desktop dist/
+          cp assets/logo.png dist/org.aurora.center.png
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
