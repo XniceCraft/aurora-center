@@ -49,7 +49,7 @@ impl PerformanceSnapshot {
         ]
         .into_iter()
         .filter(|status| *status != Status::Unavailable)
-        .max_by_key(|status| severity(*status))
+        .max_by_key(|status| status.severity())
         .unwrap_or(Status::Unavailable)
     }
 
@@ -68,15 +68,6 @@ fn ratio(used: f32, total: f32) -> f32 {
     used / total
 }
 
-fn severity(status: Status) -> u8 {
-    match status {
-        Status::Safe => 0,
-        Status::Unavailable => 1,
-        Status::Attention => 2,
-        Status::Problem => 3,
-    }
-}
-
 pub fn temperature_status(temp: Option<f32>) -> Status {
     match temp {
         None => Status::Unavailable,
@@ -93,16 +84,5 @@ pub fn usage_status(ratio: f32) -> Status {
         Status::Attention
     } else {
         Status::Safe
-    }
-}
-
-pub fn sample() -> PerformanceSnapshot {
-    PerformanceSnapshot {
-        cpu_temp: Some(54.0),
-        gpu_temp: None,
-        ram_used_gb: 6.2,
-        ram_total_gb: 16.0,
-        disk_used_gb: 348.0,
-        disk_total_gb: 512.0,
     }
 }

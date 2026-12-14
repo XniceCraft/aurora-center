@@ -1,10 +1,16 @@
 [package]
 name = "aurora-center"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
 gpui-kit = "0.13.0"
+image = { version = "0.25", default-features = false, features = ["png"] }
+thiserror = "2"
+sysinfo = "0.31"
+dirs = "5"
+walkdir = "2"
+rustix = { version = "1", features = ["net", "process"] }
 
 [lints.rust]
 unsafe_code = "forbid"

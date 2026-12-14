@@ -1,6 +1,6 @@
 use gpui_kit::component::ActiveTheme;
 use gpui_kit::prelude::*;
-use gpui_kit::{div, AnyElement, App, SharedString, Window};
+use gpui_kit::{AnyElement, App, SharedString, Window, div};
 
 use crate::theme::tokens::{font_size, font_weight, space};
 
@@ -37,6 +37,7 @@ impl RenderOnce for PageHeader {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         div()
             .flex()
+            .flex_wrap()
             .items_start()
             .justify_between()
             .gap(space::lg())
@@ -44,6 +45,7 @@ impl RenderOnce for PageHeader {
                 div()
                     .flex()
                     .flex_col()
+                    .min_w_0()
                     .gap(space::xs())
                     .child(
                         div()

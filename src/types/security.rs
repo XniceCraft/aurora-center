@@ -1,25 +1,33 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SecuritySetting {
+    Enabled,
+    Disabled,
+    Unavailable,
+}
+
+impl SecuritySetting {
+    pub fn is_enabled(self) -> bool {
+        self == Self::Enabled
+    }
+
+    pub fn is_disabled(self) -> bool {
+        self == Self::Disabled
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct SecuritySettings {
-    pub firewall: bool,
-    pub auto_update: bool,
-    pub auto_lock: bool,
+    pub firewall: SecuritySetting,
+    pub auto_lock: SecuritySetting,
 }
 
 impl SecuritySettings {
-    pub const TOTAL: usize = 3;
-
-    pub fn sample() -> Self {
-        Self {
-            firewall: true,
-            auto_update: true,
-            auto_lock: false,
-        }
-    }
+    pub const TOTAL: usize = 2;
 
     pub fn enabled_count(self) -> usize {
-        [self.firewall, self.auto_update, self.auto_lock]
+        [self.firewall, self.auto_lock]
             .into_iter()
-            .filter(|enabled| *enabled)
+            .filter(|setting| setting.is_enabled())
             .count()
     }
 

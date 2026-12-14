@@ -3,7 +3,7 @@ use std::rc::Rc;
 use gpui_kit::assets::IconName;
 use gpui_kit::component::{ActiveTheme, Icon};
 use gpui_kit::prelude::*;
-use gpui_kit::{div, relative, App, ClickEvent, Role, SharedString, Window};
+use gpui_kit::{App, ClickEvent, Role, SharedString, Window, div, relative};
 
 use crate::components::ui::icon_tile::IconTile;
 use crate::components::ui::status::StatusLabel;
@@ -79,6 +79,7 @@ impl RenderOnce for SummaryCard {
             .flex_col()
             .gap(space::md())
             .p(space::lg())
+            .min_w_0()
             .rounded(radius::lg())
             .border_1()
             .border_color(cx.theme().border)

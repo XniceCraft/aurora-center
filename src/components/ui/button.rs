@@ -1,8 +1,8 @@
 use std::rc::Rc;
 
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants as _};
 use gpui_kit::component::Disableable as _;
+use gpui_kit::component::button::{Button, ButtonVariants as _};
 use gpui_kit::prelude::*;
 use gpui_kit::{App, ClickEvent, SharedString, Window};
 
@@ -13,9 +13,7 @@ pub enum AppButtonVariant {
     #[default]
     Default,
     Primary,
-    Outline,
     Ghost,
-    Danger,
 }
 
 #[derive(IntoElement)]
@@ -78,9 +76,7 @@ impl RenderOnce for AppButton {
         button = match self.variant {
             AppButtonVariant::Default => button,
             AppButtonVariant::Primary => button.primary(),
-            AppButtonVariant::Outline => button.outline(),
             AppButtonVariant::Ghost => button.ghost(),
-            AppButtonVariant::Danger => button.danger(),
         };
 
         if let Some(icon) = self.icon {

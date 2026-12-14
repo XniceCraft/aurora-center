@@ -1,6 +1,6 @@
 use gpui_kit::component::ActiveTheme;
 use gpui_kit::prelude::*;
-use gpui_kit::{div, relative, App, Hsla, Window};
+use gpui_kit::{App, Hsla, Window, div, relative};
 
 use crate::theme::tokens::{radius, size};
 use crate::types::disk::{DiskUsage, SegmentKind};

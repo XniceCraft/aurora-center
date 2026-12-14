@@ -1,7 +1,7 @@
-use gpui_kit::component::progress::ProgressCircle;
 use gpui_kit::component::ActiveTheme;
+use gpui_kit::component::progress::ProgressCircle;
 use gpui_kit::prelude::*;
-use gpui_kit::{div, App, Window};
+use gpui_kit::{App, Window, div};
 
 use crate::theme::tokens::{font_size, font_weight, size, space};
 

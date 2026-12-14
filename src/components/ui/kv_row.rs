@@ -1,6 +1,6 @@
 use gpui_kit::component::ActiveTheme;
 use gpui_kit::prelude::*;
-use gpui_kit::{div, App, SharedString, Window};
+use gpui_kit::{App, SharedString, Window, div};
 
 use crate::theme::tokens::{font_weight, space};
 use crate::types::system::UNAVAILABLE;
@@ -38,6 +38,7 @@ impl RenderOnce for KvRow {
             .child(
                 div()
                     .font_weight(font_weight::medium())
+                    .min_w_0()
                     .text_color(cx.theme().foreground)
                     .child(self.value.unwrap_or_else(|| UNAVAILABLE.into())),
             )

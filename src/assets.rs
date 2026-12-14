@@ -1,6 +1,6 @@
 use std::borrow::Cow;
 
-use gpui_kit::assets::Assets as IconAssets;
+use gpui_kit::assets::AllAssets as IconAssets;
 use gpui_kit::{AssetSource, Result, SharedString};
 
 pub struct Assets;

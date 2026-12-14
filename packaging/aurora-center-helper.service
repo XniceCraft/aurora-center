@@ -1,0 +1,29 @@
+[Unit]
+Description=Aurora Center privileged helper
+After=polkit.service
+Wants=polkit.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/aurora-center --privileged-helper
+RuntimeDirectory=aurora-center
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=2s
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=yes
+PrivateTmp=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_CHOWN CAP_DAC_OVERRIDE CAP_FOWNER CAP_SETUID CAP_SETGID
+
+[Install]
+WantedBy=multi-user.target

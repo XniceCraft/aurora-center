@@ -4,4 +4,3 @@ pub mod home;
 pub mod performance;
 pub mod security;
 pub mod system_info;
-pub mod update;

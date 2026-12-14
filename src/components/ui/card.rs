@@ -1,6 +1,6 @@
 use gpui_kit::component::ActiveTheme;
 use gpui_kit::prelude::*;
-use gpui_kit::{div, AnyElement, App, SharedString, Window};
+use gpui_kit::{AnyElement, App, SharedString, Window, div};
 
 use crate::theme::tokens::{font_weight, radius, space};
 
@@ -34,12 +34,6 @@ impl AppCard {
         self.children.push(child.into_any_element());
         self
     }
-
-    pub fn children(mut self, children: impl IntoIterator<Item = impl IntoElement>) -> Self {
-        self.children
-            .extend(children.into_iter().map(IntoElement::into_any_element));
-        self
-    }
 }
 
 impl Default for AppCard {
@@ -61,6 +55,7 @@ impl RenderOnce for AppCard {
             .flex_col()
             .gap(space::md())
             .p(space::xl())
+            .min_w_0()
             .rounded(radius::lg())
             .border_1()
             .border_color(cx.theme().border)

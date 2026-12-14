@@ -2,6 +2,16 @@ fn decimal(value: f32, digits: usize) -> String {
     format!("{value:.digits$}").replace('.', ",")
 }
 
+#[allow(clippy::cast_precision_loss)]
+pub fn gibibytes(bytes: u64) -> f32 {
+    bytes as f32 / 1_073_741_824.0
+}
+
+#[allow(clippy::cast_precision_loss)]
+pub fn mebibytes(bytes: u64) -> f32 {
+    bytes as f32 / 1_048_576.0
+}
+
 pub fn gigabytes(gb: f32) -> String {
     format!("{} GB", decimal(gb, 0))
 }
@@ -18,20 +28,9 @@ pub fn percent(ratio: f32) -> String {
     format!("{}%", decimal(ratio * 100.0, 0))
 }
 
-pub fn duration(seconds: u64) -> String {
-    let minutes = seconds / 60;
-    let rest = seconds % 60;
-
-    match (minutes, rest) {
-        (0, seconds) => format!("{seconds} dtk"),
-        (minutes, 0) => format!("{minutes} mnt"),
-        (minutes, seconds) => format!("{minutes} mnt {seconds} dtk"),
-    }
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{duration, percent, size};
+    use super::{percent, size};
 
     #[test]
     fn formats_megabytes() {
@@ -41,13 +40,6 @@ mod tests {
     #[test]
     fn formats_gigabytes_with_indonesian_decimal() {
         assert_eq!(size(2457.6), "2,4 GB");
-    }
-
-    #[test]
-    fn formats_duration() {
-        assert_eq!(duration(0), "0 dtk");
-        assert_eq!(duration(60), "1 mnt");
-        assert_eq!(duration(95), "1 mnt 35 dtk");
     }
 
     #[test]

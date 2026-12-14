@@ -2,33 +2,39 @@ use gpui_kit::assets::IconName;
 use gpui_kit::component::clipboard::Clipboard;
 use gpui_kit::component::{ActiveTheme, WindowExt as _};
 use gpui_kit::prelude::*;
-use gpui_kit::{div, img, Context, Window};
+use gpui_kit::{Context, Entity, Subscription, Window, div, img};
 
 use crate::components::ui::button::{AppButton, AppButtonVariant};
 use crate::components::ui::card::AppCard;
+use crate::components::ui::grid::AppGrid;
 use crate::components::ui::kv_row::KvRow;
 use crate::components::ui::page_header::PageHeader;
-use crate::report;
+use crate::providers::app_state::AppState;
 use crate::theme::tokens::{font_size, font_weight, size, space};
 use crate::types::system::SystemInfo;
 
 pub struct SystemInfoPage {
-    info: SystemInfo,
+    state: Entity<AppState>,
+    _subscription: Subscription,
 }
 
 impl SystemInfoPage {
-    pub fn new(_window: &mut Window, _cx: &mut Context<Self>) -> Self {
+    pub fn new(_window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let state = AppState::entity(cx);
+        let subscription = cx.observe(&state, |_, _, cx| cx.notify());
+        state.update(cx, AppState::refresh_system);
+
         Self {
-            info: SystemInfo::sample(),
+            state,
+            _subscription: subscription,
         }
     }
 
-    fn main_card(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        let info = &self.info;
-
+    fn main_card(info: &SystemInfo, cx: &mut Context<Self>) -> impl IntoElement {
         AppCard::new().child(
             div()
                 .flex()
+                .flex_wrap()
                 .items_center()
                 .gap(space::lg())
                 .child(img("logo.png").size(size::logo()))
@@ -36,6 +42,7 @@ impl SystemInfoPage {
                     div()
                         .flex()
                         .flex_col()
+                        .min_w_0()
                         .gap(space::xxs())
                         .child(
                             div()
@@ -52,6 +59,7 @@ impl SystemInfoPage {
                 .child(
                     div()
                         .flex()
+                        .flex_wrap()
                         .items_center()
                         .gap(space::sm())
                         .child(
@@ -59,13 +67,18 @@ impl SystemInfoPage {
                                 .variant(AppButtonVariant::Primary)
                                 .icon(IconName::FileText)
                                 .on_click(cx.listener(|this, _, window, cx| {
-                                    match report::write(&this.info) {
-                                        Ok(path) => window.push_notification(
+                                    let text = this.state.read(cx).report_text();
+                                    match text.map(|text| crate::report::write_text(&text)) {
+                                        Some(Ok(path)) => window.push_notification(
                                             format!("Laporan disimpan di {}", path.display()),
                                             cx,
                                         ),
-                                        Err(error) => window.push_notification(
+                                        Some(Err(error)) => window.push_notification(
                                             format!("Gagal menyimpan laporan: {error}"),
+                                            cx,
+                                        ),
+                                        None => window.push_notification(
+                                            "Data belum lengkap untuk membuat laporan.",
                                             cx,
                                         ),
                                     }
@@ -79,9 +92,7 @@ impl SystemInfoPage {
         )
     }
 
-    fn software_card(&self) -> impl IntoElement {
-        let info = &self.info;
-
+    fn software_card(info: &SystemInfo) -> impl IntoElement {
         AppCard::new()
             .title("Perangkat lunak")
             .child(KvRow::new(
@@ -105,9 +116,7 @@ impl SystemInfoPage {
             ))
     }
 
-    fn hardware_card(&self) -> impl IntoElement {
-        let info = &self.info;
-
+    fn hardware_card(info: &SystemInfo) -> impl IntoElement {
         AppCard::new()
             .title("Perangkat keras")
             .child(KvRow::new("Nama host", info.hardware.hostname.clone()))
@@ -122,6 +131,8 @@ impl SystemInfoPage {
 
 impl Render for SystemInfoPage {
     fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let info = self.state.read(cx).system.value.clone();
+
         div()
             .flex()
             .flex_col()
@@ -130,14 +141,19 @@ impl Render for SystemInfoPage {
                 PageHeader::new("INFO SISTEM", "Info Sistem")
                     .subtitle("Identitas dan spesifikasi komputer."),
             )
-            .child(self.main_card(cx))
-            .child(
-                div()
-                    .flex()
-                    .items_start()
-                    .gap(space::lg())
-                    .child(div().flex_1().child(self.software_card()))
-                    .child(div().flex_1().child(self.hardware_card())),
-            )
+            .when_some(info, |this, info| {
+                this.child(Self::main_card(&info, cx)).child(
+                    AppGrid::new(2)
+                        .child(Self::software_card(&info))
+                        .child(Self::hardware_card(&info)),
+                )
+            })
+            .when(self.state.read(cx).system.value.is_none(), |this| {
+                this.child(
+                    AppCard::new()
+                        .title("Info sistem")
+                        .description("Info sistem tidak bisa dibaca di perangkat ini."),
+                )
+            })
     }
 }

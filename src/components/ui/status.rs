@@ -1,7 +1,7 @@
 use gpui_kit::assets::IconName;
 use gpui_kit::component::{ActiveTheme, Icon};
 use gpui_kit::prelude::*;
-use gpui_kit::{div, App, Hsla, SharedString, Window};
+use gpui_kit::{App, Hsla, SharedString, Window, div};
 
 pub use crate::types::status::Status;
 

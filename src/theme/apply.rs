@@ -1,5 +1,5 @@
-use gpui_kit::component::{Theme, ThemeMode};
 use gpui_kit::App;
+use gpui_kit::component::{Theme, ThemeMode};
 
 use crate::theme::tokens;
 
@@ -41,7 +41,7 @@ pub fn apply(mode: ThemeMode, cx: &mut App) {
         theme.colors.input = semantic.input;
         theme.colors.ring = semantic.ring;
         theme.colors.selection = semantic.accent;
-        theme.colors.switch = semantic.primary;
+        theme.colors.switch = semantic.muted;
         theme.colors.progress_bar = semantic.primary;
         theme.colors.link = semantic.primary;
         theme.colors.group_box = semantic.card;

@@ -1,11 +1,11 @@
 pub mod button;
 pub mod card;
 pub mod disk_bar;
+pub mod grid;
 pub mod health_ring;
 pub mod icon_tile;
 pub mod kv_row;
 pub mod page_header;
-pub mod source_tag;
 pub mod status;
 pub mod summary_card;
 pub mod toggle_row;

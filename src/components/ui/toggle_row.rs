@@ -1,9 +1,10 @@
 use std::rc::Rc;
 
-use gpui_kit::component::switch::Switch;
 use gpui_kit::component::ActiveTheme;
+use gpui_kit::component::Disableable as _;
+use gpui_kit::component::switch::Switch;
 use gpui_kit::prelude::*;
-use gpui_kit::{div, App, SharedString, Window};
+use gpui_kit::{App, SharedString, Window, div};
 
 use crate::theme::tokens::{font_weight, space};
 
@@ -16,6 +17,7 @@ pub struct ToggleRow {
     description: Option<SharedString>,
     warning: Option<SharedString>,
     checked: bool,
+    disabled: bool,
     on_change: Option<ChangeHandler>,
 }
 
@@ -27,6 +29,7 @@ impl ToggleRow {
             description: None,
             warning: None,
             checked,
+            disabled: false,
             on_change: None,
         }
     }
@@ -41,6 +44,11 @@ impl ToggleRow {
         self
     }
 
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
+        self
+    }
+
     pub fn on_change(mut self, handler: impl Fn(&bool, &mut Window, &mut App) + 'static) -> Self {
         self.on_change = Some(Rc::new(handler));
         self
@@ -51,6 +59,7 @@ impl RenderOnce for ToggleRow {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let mut switch = Switch::new(self.id)
             .checked(self.checked)
+            .disabled(self.disabled)
             .accessibility_label(self.title.clone());
 
         if let Some(handler) = self.on_change {
@@ -67,6 +76,7 @@ impl RenderOnce for ToggleRow {
                 div()
                     .flex()
                     .flex_col()
+                    .min_w_0()
                     .gap(space::xxs())
                     .child(
                         div()

@@ -1,7 +1,7 @@
-use gpui_kit::{hsla, px, rems, Hsla, Pixels, Rems};
+use gpui_kit::{Hsla, Pixels, Rems, hsla, px, rems};
 
 mod palette {
-    use super::{hsla, Hsla};
+    use super::{Hsla, hsla};
 
     pub fn indigo_50() -> Hsla {
         hsla(226.0 / 360.0, 1.0, 0.97, 1.0)
@@ -176,7 +176,7 @@ pub fn dark() -> Semantic {
 }
 
 pub mod space {
-    use super::{px, Pixels};
+    use super::{Pixels, px};
 
     pub fn xxs() -> Pixels {
         px(2.0)
@@ -204,7 +204,7 @@ pub mod space {
 }
 
 pub mod radius {
-    use super::{px, Pixels};
+    use super::{Pixels, px};
 
     pub fn md() -> Pixels {
         px(8.0)
@@ -220,10 +220,14 @@ pub mod radius {
 }
 
 pub mod size {
-    use super::{px, Pixels};
+    use super::{Pixels, px};
 
     pub fn sidebar() -> Pixels {
         px(260.0)
+    }
+
+    pub fn grid_column() -> Pixels {
+        px(240.0)
     }
 
     pub fn logo() -> Pixels {
@@ -232,14 +236,6 @@ pub mod size {
 
     pub fn logo_mark() -> Pixels {
         px(36.0)
-    }
-
-    pub fn dialog_md() -> Pixels {
-        px(520.0)
-    }
-
-    pub fn dialog_lg() -> Pixels {
-        px(640.0)
     }
 
     pub fn disk_bar() -> Pixels {
@@ -260,7 +256,7 @@ pub mod size {
 }
 
 pub mod font_size {
-    use super::{rems, Rems};
+    use super::{Rems, rems};
 
     pub fn sm() -> Rems {
         rems(0.875)
