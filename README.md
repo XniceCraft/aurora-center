@@ -16,41 +16,45 @@ Aurora Center adalah aplikasi desktop Linux untuk memeriksa kondisi komputer dal
 
 ## Persyaratan
 
-- Linux (target utama: Ubuntu/AuroraOS x86-64)
-- Rust stable (edition 2024)
-- Dependensi build di Ubuntu/Debian:
+- Linux x86-64 dengan Wayland atau X11
+- Ubuntu 24.04 atau distro dengan glibc yang kompatibel
+
+## Instal dari Release
+
+1. Buka [halaman Release](https://github.com/XniceCraft/aurora-center/releases/latest) dan unduh `aurora-center-linux-x86-64.zip`.
+2. Ekstrak arsip:
 
 ```bash
-sudo apt-get install -y \
-  libfontconfig-dev \
-  libwayland-dev \
-  libxkbcommon-dev \
-  libxkbcommon-x11-dev \
-  pkg-config
+unzip aurora-center-linux-x86-64.zip -d aurora-center
 ```
 
-## Build dan Jalankan
+3. Pasang aplikasi dan helper sistem:
 
 ```bash
-git clone https://github.com/XniceCraft/aurora-center
-cd aurora-center
-cargo build --release --locked
-./target/release/aurora-center
-```
-
-## Helper Sistem (Opsional)
-
-Beberapa tindakan memerlukan hak akses administrator, misalnya mengubah firewall, membersihkan cache paket sistem, dan memadatkan log sistem. Helper privileged dan kebijakan Polkit disediakan di `packaging/`.
-
-```bash
-sudo install -Dm755 target/release/aurora-center /usr/bin/aurora-center
-sudo install -Dm644 packaging/aurora-center-helper.service /usr/lib/systemd/system/aurora-center-helper.service
-sudo install -Dm644 packaging/org.aurora.center.policy /usr/share/polkit-1/actions/org.aurora.center.policy
+sudo install -Dm755 aurora-center/aurora-center /usr/bin/aurora-center
+sudo install -Dm644 aurora-center/aurora-center-helper.service /usr/lib/systemd/system/aurora-center-helper.service
+sudo install -Dm644 aurora-center/org.aurora.center.policy /usr/share/polkit-1/actions/org.aurora.center.policy
 sudo systemctl daemon-reload
 sudo systemctl enable --now aurora-center-helper
 ```
 
-Tanpa helper, aplikasi tetap bisa dibuka, tetapi tindakan yang memerlukan hak akses akan gagal atau menampilkan status tidak tersedia.
+4. Jalankan aplikasi:
+
+```bash
+aurora-center
+```
+
+Untuk memperbarui, unduh rilis terbaru dan ulangi langkah 2–4.
+
+## Helper Sistem
+
+Helper privileged menangani tindakan yang memerlukan hak akses administrator, seperti mengubah firewall, membersihkan cache paket sistem, dan memadatkan log sistem. Autentikasi dilakukan melalui kebijakan Polkit `org.aurora.center.manage`.
+
+Tanpa helper, aplikasi tetap bisa dibuka, tetapi tindakan yang memerlukan hak akses akan gagal atau menampilkan status tidak tersedia. Untuk menonaktifkannya:
+
+```bash
+sudo systemctl disable --now aurora-center-helper
+```
 
 ## Konfigurasi
 
@@ -66,29 +70,3 @@ Nilai `theme` yang didukung: `light` dan `dark`. Tema dapat diubah langsung dari
 ## Laporan
 
 Tombol **Buat laporan untuk admin IT** pada layar Info Sistem menulis berkas `aurora-center-report.txt` ke folder Dokumen pengguna (atau folder home bila Dokumen tidak tersedia). Tombol **Salin info** menyalin ringkasan yang sama ke clipboard.
-
-## Pengembangan
-
-```bash
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-```
-
-Struktur utama:
-
-```text
-src/
-  main.rs        # titik masuk aplikasi
-  app.rs         # shell: sidebar dan area halaman
-  pages/         # satu berkas per layar
-  components/ui/ # komponen antarmuka
-  services/      # pembacaan sistem, disk, perangkat, helper privileged
-  providers/     # state aplikasi dan router
-  theme/         # token warna, ukuran, dan tata letak
-assets/
-  logo.png
-packaging/
-  aurora-center-helper.service
-  org.aurora.center.policy
-```
