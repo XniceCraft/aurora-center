@@ -31,6 +31,7 @@ fn main() {
         open_window(
             WindowOptions {
                 icon: window_icon(),
+                app_id: Some("org.aurora.center".to_string()),
                 ..WindowOptions::default()
             },
             cx,

@@ -32,6 +32,8 @@ unzip aurora-center-linux-x86-64.zip -d aurora-center
 
 ```bash
 sudo install -Dm755 aurora-center/aurora-center /usr/bin/aurora-center
+sudo install -Dm644 aurora-center/org.aurora.center.desktop /usr/share/applications/org.aurora.center.desktop
+sudo install -Dm644 aurora-center/org.aurora.center.png /usr/share/icons/hicolor/512x512/apps/org.aurora.center.png
 sudo install -Dm644 aurora-center/aurora-center-helper.service /usr/lib/systemd/system/aurora-center-helper.service
 sudo install -Dm644 aurora-center/org.aurora.center.policy /usr/share/polkit-1/actions/org.aurora.center.policy
 sudo systemctl daemon-reload

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Aurora Center
+GenericName=Control Center
+Comment=Periksa keamanan, penyimpanan, suhu dan perangkat komputer
+Exec=aurora-center
+Icon=org.aurora.center
+Terminal=false
+Categories=System;
+StartupNotify=true
+StartupWMClass=org.aurora.center
+Keywords=aurora;control center;system;monitor;
